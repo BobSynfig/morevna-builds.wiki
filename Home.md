@@ -18,6 +18,6 @@ Ensure that you build only the expected target (linux32/64, win32/64) as each ta
 </mark></blockquote>
 
 This wiki will target 3 main roles:
-- Basic user (compile one of the apps whose recipe is available)
+- [[Basic user|Basic User]] (compile one of the apps whose recipe is available)
 - Developper (make a recipe for your own app)
 - Maintainer (because the Magic requires some Wizards and they are not Immortals)
