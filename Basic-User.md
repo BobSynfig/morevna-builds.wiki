@@ -82,3 +82,24 @@ sudo rm -Rf synfigstudio-master-appimage
 
 _Note that the same type of action has to be done for the cleaning of a failed lib compilation, if you don't want to have to restart from scratch._  
 _But this will been seen in a more advanced section of this wiki!_
+
+```mermaid
+---
+title: (Very) basic overview of the build system
+---
+flowchart TD
+    N_Begin(["./build-synfigstudio.sh linux64"]);
+    N_RunStartDocker(["Run Docker container\n(builds the Image first if not available)"]);
+    N_Native(["Check the required tools\nUpdate/Install missing ones"]);
+    N_Dependencies(["Check the required libs\nUpdate/Install missing ones"]);
+    N_BuildSynfigCore(["Build SynfigCore"]);
+    N_BuildSynfigStudio(["Build SynfigStudio"]);
+    N_PackageAppimage(["Package as AppImage"]);
+
+    N_Begin             --> N_RunStartDocker;
+    N_RunStartDocker    --> N_Native;
+    N_Native            --> N_Dependencies;
+    N_Dependencies      --> N_BuildSynfigCore;
+    N_BuildSynfigCore   --> N_BuildSynfigStudio;
+    N_BuildSynfigStudio --> N_PackageAppimage;
+```
