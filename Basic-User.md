@@ -107,7 +107,7 @@ flowchart TD
     click N_Begin "https://github.com/morevnaproject/morevna-builds/blob/master/build-synfigstudio.sh" "Open build-synfigstudio.sh"
     click N_RunStartDocker "https://github.com/morevnaproject/morevna-builds/blob/master/run.sh" "Open run.sh"
     click N_BuildSynfigCore "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigcore-master.sh" "Open synfigcore-master.sh"
-    click N_BuildSynfigStudio "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigcore-master.sh" "Open synfigstudio-master.sh"
+    click N_BuildSynfigStudio "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigstudio-master.sh" "Open synfigstudio-master.sh"
     click N_PackageAppimage "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigstudio-master-appimage.sh" "Open synfigstudio-master-appimage.sh"
 
 ```
