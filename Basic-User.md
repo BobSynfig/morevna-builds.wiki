@@ -96,10 +96,18 @@ flowchart TD
     N_BuildSynfigStudio(["Build SynfigStudio"]);
     N_PackageAppimage(["Package as AppImage"]);
 
-    N_Begin             --> N_RunStartDocker;
-    N_RunStartDocker    --> N_Native;
+    N_Begin             -- Calls run.sh --> N_RunStartDocker;
+    N_RunStartDocker    -- Calls manager.sh with chained parameters
+--> N_Native;
     N_Native            --> N_Dependencies;
     N_Dependencies      --> N_BuildSynfigCore;
     N_BuildSynfigCore   --> N_BuildSynfigStudio;
     N_BuildSynfigStudio --> N_PackageAppimage;
+
+    click N_Begin "https://github.com/morevnaproject/morevna-builds/blob/master/build-synfigstudio.sh" "Open build-synfigstudio.sh"
+    click N_RunStartDocker "https://github.com/morevnaproject/morevna-builds/blob/master/run.sh" "Open run.sh"
+    click N_BuildSynfigCore "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigcore-master.sh" "Open synfigcore-master.sh"
+    click N_BuildSynfigStudio "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigcore-master.sh" "Open synfigstudio-master.sh"
+    click N_PackageAppimage "https://github.com/morevnaproject/morevna-builds/blob/master/env-builder-data/build/script/packet/synfigstudio-master-appimage.sh" "Open synfigstudio-master-appimage.sh"
+
 ```
