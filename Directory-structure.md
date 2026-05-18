@@ -50,7 +50,7 @@ For each flavor, there is a native and a dependencies directory.
 
 Each sub-directory corresponds to a lib/tool.  
 Also inside each lib/tool, there are several directories reflecting different steps in unpack/compile/install.  
-Some may be empty, a .done file is create as a flag indicating the completion of the stage.  
+Some may be empty, a .done file is created as a flag indicating the completion of the stage.  
 
 Here they are by chronologic order:  
 
