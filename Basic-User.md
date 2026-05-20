@@ -16,7 +16,7 @@ cd morevna-builds
 ## Build SynfigStudio as a Linux64 AppImage
 
 ### 1. Customize the Tag (optional)
-Eedit `build-synfigstudio.sh`.  
+Edit `build-synfigstudio.sh`.  
 Change the `SYNFIGSTUDIO_TESTING_TAG="testing"` to a custom tag.  
 This will permit to make it more personal in the final AppImage file name.  
 
