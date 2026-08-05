@@ -25,7 +25,7 @@ AppRun is now a script pointing to the main script/binary instead of a binary us
 ### AppRun
 
 Create it and make it executable.  
-Move it inside `morevna-builds/env-builder-data/build/script/packet/synfigstudio-master-appimage.files`  
+Move it inside `/morevna-builds/env-builder-data/build/script/packet/synfigstudio-master-appimage.files/`  
 
 ```bash
 #!/bin/sh
@@ -43,7 +43,7 @@ exec "$HERE/usr/bin/launch.sh" "$@"
 
 ### launch.sh
 
-Edit the original launch (inside `morevna-builds/env-builder-data/build/script/packet/synfigstudio-master-appimage.files`)
+Edit the original launch (inside `/morevna-builds/env-builder-data/build/script/packet/synfigstudio-master-appimage.files/`)
 
 - `--appimage-exec` will not be possible with AppImage v2, as all `--appimage-*` are reserved in the source code.  
   Let's use `--exec` instead
@@ -71,7 +71,7 @@ replace with
 
 ### synfigstudio-master-appimage.sh
 
-In the recipe:
+In the recipe `/morevna-builds/env-builder-data/build/script/packet/synfigstudio-master-appimage.sh`
 
 - Change appimagekit to appimagetool
 
@@ -120,7 +120,7 @@ and replace with
 
 ### appimagetool-master.sh
 
-Create this recipe
+Create this recipe `/morevna-builds/env-builder-data/build/script/packet/appimagetool-master.sh`
 
 ```bash
 PK_DIRNAME="appimagetool"
@@ -184,6 +184,32 @@ pkinstall() {
         return 1
     fi
 }
+```
+
+### appimagetool-master.sh
+
+In the recipe `/morevna-builds/build-synfigstudio.sh`  
+Modify the extension `.appimage` to `.AppImage` (2 occurences)  
+
+Find
+```bash
+    local TEMPLATE=`gen_name_template "SynfigStudio" "$SYNFIGSTUDIO_TESTING_TAG" "$PLATFORM" "$ARCH" ".appimage"`
+    "$PUBLISH_DIR/publish.sh" \
+        "synfigstudio" \
+        "$TEMPLATE" \
+        "$PACKET_BUILD_DIR/$PLATFORM-$ARCH/synfigstudio-master-appimage/install_release" \
+        "*.appimage" \
+        "$PACKET_BUILD_DIR/$PLATFORM-$ARCH/synfigstudio-master-appimage/envdeps_release/version-synfigstudio-master"
+```
+replace with
+```bash
+    local TEMPLATE=`gen_name_template "SynfigStudio" "$SYNFIGSTUDIO_TESTING_TAG" "$PLATFORM" "$ARCH" ".AppImage"`
+    "$PUBLISH_DIR/publish.sh" \
+        "synfigstudio" \
+        "$TEMPLATE" \
+        "$PACKET_BUILD_DIR/$PLATFORM-$ARCH/synfigstudio-master-appimage/install_release" \
+        "*.AppImage" \
+        "$PACKET_BUILD_DIR/$PLATFORM-$ARCH/synfigstudio-master-appimage/envdeps_release/version-synfigstudio-master"
 ```
 
 
