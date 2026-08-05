@@ -82,9 +82,11 @@ DEPS_NATIVE="appimagekit-master"
 PK_APPIMAGEKIT_DIR=$PACKET_DIR/appimagekit-master/
 PK_APPDIR_NAME="synfigstudio"
 ```
-and replace with (1 line)
+and replace with (3 lines)
 ```bash
 DEPS_NATIVE="appimagetool-master"
+
+PK_APPDIR_NAME="synfigstudio"
 ```
 - Let's use our supplied AppRun
 
