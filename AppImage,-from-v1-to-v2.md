@@ -92,12 +92,12 @@ PK_APPDIR_NAME="synfigstudio"
 
 Find (2 lines)
 ```bash
-    cp --remove-destination "$ENVDEPS_NATIVE_PACKET_DIR/bin/AppRun" "$APPDIR/" || return 1
-    cp --remove-destination "$ENVDEPS_NATIVE_PACKET_DIR/bin/desktopintegration" "$APPDIR/usr/bin/synfigstudio.wrapper"|| return 1
+    cp -f "$ENVDEPS_NATIVE_PACKET_DIR/bin/AppRun" "$APPDIR/" || return 1
+    cp -f "$ENVDEPS_NATIVE_PACKET_DIR/bin/desktopintegration" "$APPDIR/usr/bin/synfigstudio.wrapper"|| return 1
 ```
 and replace with (1 line)
 ```bash
-    cp --remove-destination "$FILES_PACKET_DIR/AppRun" "$APPDIR/" || return 1
+    cp -f "$FILES_PACKET_DIR/AppRun" "$APPDIR/" || return 1
 ```
 
 Find (2 lines)
