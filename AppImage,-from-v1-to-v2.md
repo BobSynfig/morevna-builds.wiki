@@ -172,8 +172,8 @@ pkinstall() {
     [ ! -d "$INSTALL_PACKET_DIR" ] || rm -rf "$INSTALL_PACKET_DIR"
     mkdir -p "$INSTALL_PACKET_DIR/bin"
 
-    if ! (    cp --remove-destination "$UNPACK_PACKET_DIR/$PK_ARCHIVE1" "$INSTALL_PACKET_DIR/bin/appimagetool.AppImage" \
-           && cp --remove-destination "$UNPACK_PACKET_DIR/$PK_ARCHIVE2" "$INSTALL_PACKET_DIR/bin/runtime" \
+    if ! (    cp -f "$UNPACK_PACKET_DIR/$PK_ARCHIVE1" "$INSTALL_PACKET_DIR/bin/appimagetool.AppImage" \
+           && cp -f "$UNPACK_PACKET_DIR/$PK_ARCHIVE2" "$INSTALL_PACKET_DIR/bin/runtime" \
            && chmod a+x "$INSTALL_PACKET_DIR/bin/appimagetool.AppImage" \
            && chmod a+x "$INSTALL_PACKET_DIR/bin/runtime" ); then
        return 1
